@@ -1,0 +1,12 @@
+# v0.8 — evidence provenance and judge readiness
+
+- Real v0.7 Qwen/TraceAI first-run probe observed review_history *after* reconciliation and returned the current DELIVERED decision as historical context. The repeat probe returned the earlier DELIVERED decision. Both regression tests failed against the prior code (phase8-memory-before-tests.txt).
+- Fixed with a pre-run, case-scoped, bounded snapshot of earlier decisions and refund-intent state. Returning cases and repeat-language requests cannot finish before the history tool is used. No raw customer text or financial identifiers are added to trace attributes.
+- Actual v0.8 Qwen/TraceAI probe: fresh history empty (0 entries); repeat history contained exactly one actual previous decision, and both had correct DELIVERED decisions. See memory-v07-probe.json, memory-v08-probe.json, phase8-memory-after.txt.
+- 77 automated tests passed, including memory provenance and strict cloud receipt validations.
+- Fresh full local model benchmark: same-model baseline 1/14, evidence-grounded 14/14, 70 actual model calls, 126 local TraceAI spans including 98 child spans, one required-history case checked, negative control rejected. This is synthetic and local, not production accuracy or cloud indexing.
+- Actual 5-case judge demo passed, including a simulated refund committed before response loss (unknown outcome), returning customer under provider outage (UNKNOWN), reconciliation and replay (one recorded attempt, one processed synthetic record), then actual model follow-up (REFUND_CONFIRMED). See judge-demo.json and judge-demo-traces.json.
+- The authenticated trace CLI now persists a tightly validated receipt containing only the status, trace IDs and counters; the existing benchmark view shows the acknowledged transport status, explicitly requiring dashboard confirmation. Without credentials the command exits nonzero, stores not-configured status, zero spans and no trace ID. No genuine cloud indexing or Paystack network execution is asserted.
+- Public GitHub publishing and authenticated cloud dashboard verification remain pending. Nothing here includes live payment credentials, personal records or an external financial write path.
+
+- Re-ran desktop and mobile browser workflow with actual local model, including the updated evidence view, unchanged layout, forged receipt rejection, and one simulated refund effect. Optional Paystack browser contract tests passed with injected test responses (not authenticated).

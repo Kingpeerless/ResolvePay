@@ -1,0 +1,59 @@
+{
+  "scope": "Actual local Qwen inference and TraceAI SDK; predeclared synthetic fresh/repeat probe, no external transactions",
+  "outputs": [
+    {
+      "stage": "fresh",
+      "runId": "f59f64b5-6d32-45d0-bd3a-3cd06cf723a5",
+      "agentStatus": "completed",
+      "decision": "DELIVERED",
+      "tools": [
+        {
+          "action": "inspect_order",
+          "historyEntries": null
+        },
+        {
+          "action": "reconcile_payment",
+          "historyEntries": null
+        },
+        {
+          "action": "review_history",
+          "historyEntries": 0
+        }
+      ],
+      "historyObservation": [],
+      "historyRequired": false,
+      "historyUsed": true,
+      "financialWriteAuthorized": false
+    },
+    {
+      "stage": "repeat",
+      "runId": "b6e31654-4315-4df3-a5db-cc20b9329d7a",
+      "agentStatus": "completed",
+      "decision": "DELIVERED",
+      "tools": [
+        {
+          "action": "review_history",
+          "historyEntries": 1
+        },
+        {
+          "action": "inspect_order",
+          "historyEntries": null
+        },
+        {
+          "action": "reconcile_payment",
+          "historyEntries": null
+        }
+      ],
+      "historyObservation": [
+        {
+          "kind": "decision",
+          "decision": "DELIVERED"
+        }
+      ],
+      "historyRequired": true,
+      "historyUsed": true,
+      "financialWriteAuthorized": false
+    }
+  ],
+  "traceSpans": 16
+}

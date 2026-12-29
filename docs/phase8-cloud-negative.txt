@@ -1,0 +1,23 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> resolvepay-core@0.8.0 trace:cloud
+> node --env-file-if-exists=.env --env-file-if-exists=.env.integrations src/trace-cloud-demo.js
+
+.env not found. Continuing without it.
+.env.integrations not found. Continuing without it.
+Integration not verified. Check local model, credentials and official collector connectivity.
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-27T19:18:42.492Z",
+  "project": "resolvepay-hackathon-simulation",
+  "status": "not-configured",
+  "syntheticCase": "wrong-currency",
+  "agentStatus": "not-run",
+  "decision": "UNKNOWN",
+  "attemptedSpans": 0,
+  "acceptedSpans": 0,
+  "failedSpans": 0,
+  "traceIds": [],
+  "transportVerified": false,
+  "dashboardVerification": "Open Future AGI Observe and confirm the trace IDs appear; exporter acknowledgement alone does not establish dashboard indexing."
+}

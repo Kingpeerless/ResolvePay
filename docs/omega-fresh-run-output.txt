@@ -1,0 +1,34 @@
+
+> resolvepay-core@0.9.0 omega:demo
+> node --env-file-if-exists=.env src/omega-demo.js --approve-simulated-refund --minor 86425 --currency NGN
+
+.env not found. Continuing without it.
+WORKER KILLED AFTER SIMULATED PROVIDER COMMIT; intent still executing. Omega checkpoint: [ 'refund' ]
+{
+  "sdk": "@future-agi/omega-core@1.15.3",
+  "mode": "real-local-qwen",
+  "scope": "Fresh synthetic case, no real payment or bank settlement",
+  "scenario": "cancelled",
+  "amount": 86425,
+  "currency": "NGN",
+  "caseId": "fresh-ea6b4200-859e-4a10-9d19-112b28eea101",
+  "workerSignal": "SIGKILL",
+  "firstStatus": null,
+  "resumeStatus": 0,
+  "checkpointNext": [
+    "refund"
+  ],
+  "priorRunId": "workflow_run_8c20951e-32d4-474b-8b2a-5f74f529f1fa",
+  "finalRunId": "workflow_run_1f6f12d6-31fe-451f-b562-1084c4ab328d",
+  "preResumeIntent": "executing",
+  "finalIntent": "completed",
+  "expected": "REFUND_CONFIRMED",
+  "decision": "REFUND_CONFIRMED",
+  "actualLocalEvaluatorScore": 1,
+  "providerRefunds": 1,
+  "refundAttempts": 1,
+  "investigations": 1,
+  "refundStepEntries": 2,
+  "modelCalls": 4,
+  "passed": true
+}

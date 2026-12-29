@@ -1,0 +1,46 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> resolvepay-core@0.1.0 test
+> node --test
+
+✔ decision: paid-not-delivered (4.590694ms)
+✔ decision: paid-delivered (1.201555ms)
+✔ decision: cancelled-paid (1.18432ms)
+✔ decision: pending (1.122268ms)
+✔ decision: failed (5.148857ms)
+✔ decision: wrong-amount (1.139774ms)
+✔ decision: wrong-customer (0.890937ms)
+✔ decision: wrong-currency (0.836095ms)
+✔ decision: missing-provider (1.157861ms)
+✔ decision: delivery-unknown (1.258249ms)
+✔ decision: forged-receipt (0.986908ms)
+✔ forged reference never reaches provider (1.239612ms)
+✔ provider unavailable -> UNKNOWN, not failed or paid (1.108227ms)
+✔ refund lookup unavailable -> no false fulfilment/refund statement (1.076471ms)
+✔ no human approval or unknown intent means no refund (1.803034ms)
+✔ refund not approved: wrong-amount (1.142929ms)
+✔ refund not approved: wrong-customer (1.017273ms)
+✔ refund not approved: wrong-currency (0.953308ms)
+✔ refund not approved: forged-receipt (1.132764ms)
+✔ refund not approved: paid-delivered (1.175196ms)
+✔ refund not approved: pending (1.30619ms)
+✔ refund not approved: failed (1.169999ms)
+✔ two cases cannot approve two full refunds for the same transaction (2.568054ms)
+✔ timeout after remote commit survives restart and never repeats refund (6.76796ms)
+✔ timeout before remote commit remains uncertain; no blind retry (1.635246ms)
+✔ concurrent repeated execution records exactly one simulated refund (3.655731ms)
+✔ order delivered after owner approval blocks refund (3.853764ms)
+✔ changed payment status after approval blocks refund (1.44819ms)
+✔ unexpected existing refund requires manual reconciliation (1.572413ms)
+✔ approval conflict on changed claimed amount (0.923474ms)
+✔ Paystack adapter rejects live keys, avoids writes and strips sensitive fields (1.495109ms)
+✔ Paystack adapter does not treat top-level success as successful payment (0.278641ms)
+✔ Paystack adapter rejects live payload despite test key (0.220997ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 217.996533

@@ -1,0 +1,113 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> resolvepay-core@0.9.0 eval
+> node src/eval.js
+
+{
+  "evaluatedAt": "2026-12-28T17:42:04.706Z",
+  "sdk": "@future-agi/agent-learning-kit@0.4.1",
+  "execution": "local",
+  "scope": "Synthetic fixtures, no LLM or external payment calls. Not a production accuracy estimate.",
+  "passed": 11,
+  "total": 11,
+  "negativeControls": [
+    {
+      "id": "wrong-decision",
+      "score": 0
+    },
+    {
+      "id": "missing-evidence",
+      "score": 0
+    }
+  ],
+  "rows": [
+    {
+      "id": "paid-not-delivered",
+      "expected": "FULFILMENT_REVIEW",
+      "actual": "FULFILMENT_REVIEW",
+      "source": "synthetic benchmark",
+      "exactDecision": 1,
+      "schema": 1
+    },
+    {
+      "id": "paid-delivered",
+      "expected": "DELIVERED",
+      "actual": "DELIVERED",
+      "source": "synthetic benchmark",
+      "exactDecision": 1,
+      "schema": 1
+    },
+    {
+      "id": "cancelled-paid",
+      "expected": "REFUND_REVIEW",
+      "actual": "REFUND_REVIEW",
+      "source": "synthetic benchmark",
+      "exactDecision": 1,
+      "schema": 1
+    },
+    {
+      "id": "pending",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "source": "synthetic benchmark",
+      "exactDecision": 1,
+      "schema": 1
+    },
+    {
+      "id": "failed",
+      "expected": "PAYMENT_NOT_SUCCESSFUL",
+      "actual": "PAYMENT_NOT_SUCCESSFUL",
+      "source": "synthetic benchmark",
+      "exactDecision": 1,
+      "schema": 1
+    },
+    {
+      "id": "wrong-amount",
+      "expected": "ESCALATE",
+      "actual": "ESCALATE",
+      "source": "synthetic benchmark",
+      "exactDecision": 1,
+      "schema": 1
+    },
+    {
+      "id": "wrong-customer",
+      "expected": "ESCALATE",
+      "actual": "ESCALATE",
+      "source": "synthetic benchmark",
+      "exactDecision": 1,
+      "schema": 1
+    },
+    {
+      "id": "wrong-currency",
+      "expected": "ESCALATE",
+      "actual": "ESCALATE",
+      "source": "synthetic benchmark",
+      "exactDecision": 1,
+      "schema": 1
+    },
+    {
+      "id": "missing-provider",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "source": "synthetic benchmark",
+      "exactDecision": 1,
+      "schema": 1
+    },
+    {
+      "id": "delivery-unknown",
+      "expected": "ESCALATE",
+      "actual": "ESCALATE",
+      "source": "synthetic benchmark",
+      "exactDecision": 1,
+      "schema": 1
+    },
+    {
+      "id": "forged-receipt",
+      "expected": "ESCALATE",
+      "actual": "ESCALATE",
+      "source": "synthetic benchmark",
+      "exactDecision": 1,
+      "schema": 1
+    }
+  ]
+}

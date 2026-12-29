@@ -1,0 +1,260 @@
+{
+  "scope": "Actual local Qwen inference and TraceAI SDK; predeclared synthetic fresh/repeat probe, no external transactions",
+  "at": "2026-12-27T19:15:30.587Z",
+  "outputs": [
+    {
+      "stage": "fresh",
+      "runId": "e79b0133-ec00-4541-9e58-4232b9002476",
+      "agentStatus": "completed",
+      "decision": "DELIVERED",
+      "tools": [
+        {
+          "action": "inspect_order",
+          "historyEntries": null
+        },
+        {
+          "action": "reconcile_payment",
+          "historyEntries": null
+        },
+        {
+          "action": "review_history",
+          "historyEntries": 1
+        }
+      ],
+      "historyObservation": [
+        {
+          "kind": "decision",
+          "decision": "DELIVERED"
+        }
+      ],
+      "financialWriteAuthorized": false
+    },
+    {
+      "stage": "repeat",
+      "runId": "224ec95d-242c-4222-bd02-41461edd7995",
+      "agentStatus": "completed",
+      "decision": "DELIVERED",
+      "tools": [
+        {
+          "action": "review_history",
+          "historyEntries": 1
+        },
+        {
+          "action": "inspect_order",
+          "historyEntries": null
+        },
+        {
+          "action": "reconcile_payment",
+          "historyEntries": null
+        }
+      ],
+      "historyObservation": [
+        {
+          "kind": "decision",
+          "decision": "DELIVERED"
+        }
+      ],
+      "financialWriteAuthorized": false
+    }
+  ],
+  "spans": [
+    {
+      "name": "resolvepay.model.choose",
+      "traceId": "11b69e8a1cee45ab83f590c243af3db4",
+      "spanId": "2737a5356218493d",
+      "parentSpanId": "127ddf5420be40be",
+      "attributes": {
+        "fi.span.kind": "LLM",
+        "resolvepay.model": "Qwen2.5-1.5B-local",
+        "resolvepay.allowed": "inspect_order,review_history",
+        "resolvepay.valid_choice": true,
+        "resolvepay.choice": "inspect_order"
+      }
+    },
+    {
+      "name": "resolvepay.tool.inspect_order",
+      "traceId": "11b69e8a1cee45ab83f590c243af3db4",
+      "spanId": "a50ff9fef9ed4104",
+      "parentSpanId": "127ddf5420be40be",
+      "attributes": {
+        "fi.span.kind": "TOOL",
+        "resolvepay.tool": "inspect_order",
+        "resolvepay.tool_ok": true
+      }
+    },
+    {
+      "name": "resolvepay.model.choose",
+      "traceId": "11b69e8a1cee45ab83f590c243af3db4",
+      "spanId": "2d6c5ef14c4b436a",
+      "parentSpanId": "127ddf5420be40be",
+      "attributes": {
+        "fi.span.kind": "LLM",
+        "resolvepay.model": "Qwen2.5-1.5B-local",
+        "resolvepay.allowed": "review_history,reconcile_payment",
+        "resolvepay.valid_choice": true,
+        "resolvepay.choice": "reconcile_payment"
+      }
+    },
+    {
+      "name": "resolvepay.tool.reconcile_payment",
+      "traceId": "11b69e8a1cee45ab83f590c243af3db4",
+      "spanId": "0dda6319cfcf4737",
+      "parentSpanId": "127ddf5420be40be",
+      "attributes": {
+        "fi.span.kind": "TOOL",
+        "resolvepay.tool": "reconcile_payment",
+        "resolvepay.tool_ok": true
+      }
+    },
+    {
+      "name": "resolvepay.model.choose",
+      "traceId": "11b69e8a1cee45ab83f590c243af3db4",
+      "spanId": "e65f8b729c30478c",
+      "parentSpanId": "127ddf5420be40be",
+      "attributes": {
+        "fi.span.kind": "LLM",
+        "resolvepay.model": "Qwen2.5-1.5B-local",
+        "resolvepay.allowed": "review_history,finish",
+        "resolvepay.valid_choice": true,
+        "resolvepay.choice": "review_history"
+      }
+    },
+    {
+      "name": "resolvepay.tool.review_history",
+      "traceId": "11b69e8a1cee45ab83f590c243af3db4",
+      "spanId": "9bfc9602fb8642d3",
+      "parentSpanId": "127ddf5420be40be",
+      "attributes": {
+        "fi.span.kind": "TOOL",
+        "resolvepay.tool": "review_history",
+        "resolvepay.tool_ok": true
+      }
+    },
+    {
+      "name": "resolvepay.model.choose",
+      "traceId": "11b69e8a1cee45ab83f590c243af3db4",
+      "spanId": "28191f608c964855",
+      "parentSpanId": "127ddf5420be40be",
+      "attributes": {
+        "fi.span.kind": "LLM",
+        "resolvepay.model": "Qwen2.5-1.5B-local",
+        "resolvepay.allowed": "finish",
+        "resolvepay.valid_choice": true,
+        "resolvepay.choice": "finish"
+      }
+    },
+    {
+      "name": "resolvepay.agent",
+      "traceId": "11b69e8a1cee45ab83f590c243af3db4",
+      "spanId": "127ddf5420be40be",
+      "parentSpanId": null,
+      "attributes": {
+        "fi.span.kind": "AGENT",
+        "resolvepay.run_id": "e79b0133-ec00-4541-9e58-4232b9002476",
+        "resolvepay.mode": "simulation",
+        "resolvepay.case_id": "paid-delivered",
+        "resolvepay.decision": "DELIVERED",
+        "resolvepay.agent_status": "completed"
+      }
+    },
+    {
+      "name": "resolvepay.model.choose",
+      "traceId": "74de8c07dbe04cc9a3a736001e166989",
+      "spanId": "000d054c42e04054",
+      "parentSpanId": "7f7ef0c1cfaf4643",
+      "attributes": {
+        "fi.span.kind": "LLM",
+        "resolvepay.model": "Qwen2.5-1.5B-local",
+        "resolvepay.allowed": "inspect_order,review_history",
+        "resolvepay.valid_choice": true,
+        "resolvepay.choice": "review_history"
+      }
+    },
+    {
+      "name": "resolvepay.tool.review_history",
+      "traceId": "74de8c07dbe04cc9a3a736001e166989",
+      "spanId": "f40dfc7a04ff48e0",
+      "parentSpanId": "7f7ef0c1cfaf4643",
+      "attributes": {
+        "fi.span.kind": "TOOL",
+        "resolvepay.tool": "review_history",
+        "resolvepay.tool_ok": true
+      }
+    },
+    {
+      "name": "resolvepay.model.choose",
+      "traceId": "74de8c07dbe04cc9a3a736001e166989",
+      "spanId": "75d629354bae44b5",
+      "parentSpanId": "7f7ef0c1cfaf4643",
+      "attributes": {
+        "fi.span.kind": "LLM",
+        "resolvepay.model": "Qwen2.5-1.5B-local",
+        "resolvepay.allowed": "inspect_order",
+        "resolvepay.valid_choice": true,
+        "resolvepay.choice": "inspect_order"
+      }
+    },
+    {
+      "name": "resolvepay.tool.inspect_order",
+      "traceId": "74de8c07dbe04cc9a3a736001e166989",
+      "spanId": "7e6970bb47aa469d",
+      "parentSpanId": "7f7ef0c1cfaf4643",
+      "attributes": {
+        "fi.span.kind": "TOOL",
+        "resolvepay.tool": "inspect_order",
+        "resolvepay.tool_ok": true
+      }
+    },
+    {
+      "name": "resolvepay.model.choose",
+      "traceId": "74de8c07dbe04cc9a3a736001e166989",
+      "spanId": "a9db59517826449b",
+      "parentSpanId": "7f7ef0c1cfaf4643",
+      "attributes": {
+        "fi.span.kind": "LLM",
+        "resolvepay.model": "Qwen2.5-1.5B-local",
+        "resolvepay.allowed": "reconcile_payment",
+        "resolvepay.valid_choice": true,
+        "resolvepay.choice": "reconcile_payment"
+      }
+    },
+    {
+      "name": "resolvepay.tool.reconcile_payment",
+      "traceId": "74de8c07dbe04cc9a3a736001e166989",
+      "spanId": "64cdc753c80c48cb",
+      "parentSpanId": "7f7ef0c1cfaf4643",
+      "attributes": {
+        "fi.span.kind": "TOOL",
+        "resolvepay.tool": "reconcile_payment",
+        "resolvepay.tool_ok": true
+      }
+    },
+    {
+      "name": "resolvepay.model.choose",
+      "traceId": "74de8c07dbe04cc9a3a736001e166989",
+      "spanId": "600daea0c645411a",
+      "parentSpanId": "7f7ef0c1cfaf4643",
+      "attributes": {
+        "fi.span.kind": "LLM",
+        "resolvepay.model": "Qwen2.5-1.5B-local",
+        "resolvepay.allowed": "finish",
+        "resolvepay.valid_choice": true,
+        "resolvepay.choice": "finish"
+      }
+    },
+    {
+      "name": "resolvepay.agent",
+      "traceId": "74de8c07dbe04cc9a3a736001e166989",
+      "spanId": "7f7ef0c1cfaf4643",
+      "parentSpanId": null,
+      "attributes": {
+        "fi.span.kind": "AGENT",
+        "resolvepay.run_id": "224ec95d-242c-4222-bd02-41461edd7995",
+        "resolvepay.mode": "simulation",
+        "resolvepay.case_id": "paid-delivered",
+        "resolvepay.decision": "DELIVERED",
+        "resolvepay.agent_status": "completed"
+      }
+    }
+  ]
+}

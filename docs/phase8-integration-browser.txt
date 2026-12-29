@@ -1,0 +1,1 @@
+PASS: optional read-only test case, unchanged simulation interface, actual model investigation with injected Paystack test-response contracts, no external writes.

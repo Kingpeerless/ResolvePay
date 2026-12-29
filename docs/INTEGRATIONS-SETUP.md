@@ -1,0 +1,24 @@
+# ResolvePay v0.7: authenticated integration setup (test data only)
+
+The approved v0.6 design has not been redesigned. The optional Paystack test case appears in the existing case chooser only after configuration. All refund and fulfilment writes remain disabled for Paystack. The simulation cases continue working without credentials.
+
+## 1. Prepare Future AGI
+1. Open https://app.futureagi.com/ on your own laptop and sign in (or create an account). Do not buy credits or enter a payment card just to test this project.
+2. In the dashboard, open **Build → Keys → Create API key**. Copy both the API key and secret key once, into a private local file or password manager. Do not paste them into chat, a screenshot, a GitHub repo, or a public document.
+3. In the ResolvePay folder, install dependencies: `npm ci --ignore-scripts`. If the model is not yet downloaded, run `bash scripts/setup-local-model.sh` once. Start `bash scripts/start-local-model.sh` in the first terminal.
+4. In the second terminal run `npm run integrations:setup`. Enter the two Future AGI keys when prompted; they are hidden on input. You can press Enter to skip Paystack for now. The script writes `.env.integrations` privately (mode 600), which is ignored by Git. If this file already exists, edit it locally rather than overwriting it. Alternatively copy `.env.integrations.example` to `.env.integrations` and fill the values with your local editor.
+5. Run `npm run trace:cloud`. It calls the genuine local Qwen model on a synthetic currency-mismatch case using the real Future AGI TraceAI SDK and its official HTTPS collector. It reports accepted/failed spans and the trace ID, not credentials. A successful collector acknowledgment is NOT proof of dashboard indexing. Go to **Observe**, open project `resolvepay-hackathon-simulation`, locate the trace ID, and confirm model/tool/agent spans are visible. Capture a screenshot with keys and personal data hidden.
+
+Official guide: https://docs.futureagi.com/docs/get-started/send-your-first-trace/
+
+## 2. Prepare Paystack test mode
+1. Open https://dashboard.paystack.com/ and confirm you are in **TEST mode**. Use only a TEST secret key starting with `sk_test_`. Never use a live key, live debit, live payment details, or a real customer record.
+2. Use an existing newly created synthetic test transaction, or create a test-only payment through your Paystack test checkout/payment page with official test payment details. Record the merchant order's intended amount and ISO currency independently **before** paying. Use a test customer code for the intended customer. Paystack's official test details: https://paystack.com/docs/payments/test-payments/.
+3. Run `npm run integrations:setup` if no config exists yet, or edit `.env.integrations` in your local editor. Enter the TEST key and the exact test reference, expected customer code `CUS_...`, expected amount as integer minor units, expected currency, and merchant fulfilment state. For example, NGN 1,000.00 is amount 100000 in kobo. Use your own real TEST fixture values, not these placeholders. The expected record must represent the separately declared merchant test order, not be silently derived from the provider response.
+4. Run `npm run paystack:check`. The read-only fetch reports whether the test processor returned a record and that it matches order reference, customer, amount and currency, plus the conservative decision. The provider is scoped to the verified transaction ID and lists refunds read-only. No external financial write can be made. `npm run verify:paystack -- <your-test-reference>` is the older diagnostic which returns the sanitized test record (including customer code); don't treat data from this command alone as independent merchant-side evidence.
+5. With the model server running, run `npm run serve:integrated`, open http://127.0.0.1:4177, choose **Paystack test transaction**, and run the investigation. The test case is labelled read-only. It cannot use the refund simulator, and is not sent to Future AGI cloud tracing. Synthetic cases can still be traced. To restart the usual simulation-only workspace, run `npm run serve` without the integration environment file.
+
+Official references: https://paystack.com/docs/payments/verify-payments/ and https://paystack.com/docs/api/refund/. Test mode guide: https://support.paystack.com/en/articles/2129922.
+
+## Confirm readiness
+Send only a redacted screenshot of the Observe trace or the `trace:cloud` and `paystack:check` result, **never keys, customer information or payment identifiers**. If these commands fail, the trace and provider verification are not verified; fix the indicated missing config or provider response rather than claiming success. The local smoke report is explicitly a loopback collector and mocked test-provider contract, not authentication to either service.

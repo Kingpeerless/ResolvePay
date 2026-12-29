@@ -1,0 +1,4 @@
+Real model: case desk, actual agent tool trace and verified ledger rendered.
+Forged receipt blocked in real model UI.
+Timeout after commit: unknown → reconciled → replay; exactly one provider effect and one attempt.
+Search, filters, actual benchmark, mobile layout and browser JS all verified.

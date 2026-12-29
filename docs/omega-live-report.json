@@ -1,0 +1,176 @@
+{
+  "sdk": "@future-agi/omega-core@1.15.3",
+  "mode": "real-local-qwen",
+  "scope": "Fresh synthetic case, no real payment or bank settlement",
+  "scenario": "cancelled",
+  "amount": 71342,
+  "currency": "NGN",
+  "caseId": "fresh-81f277a4-b0bf-4c2a-bf5d-454392a25d60",
+  "workerSignal": "SIGKILL",
+  "firstStatus": null,
+  "resumeStatus": 0,
+  "checkpointNext": [
+    "refund"
+  ],
+  "priorRunId": "workflow_run_d6da9ccb-ca09-4df7-811e-2f1b98c6d619",
+  "finalRunId": "workflow_run_58bc3910-b64d-4d3e-a033-3f63e2ab1bf4",
+  "preResumeIntent": "executing",
+  "finalIntent": "completed",
+  "expected": "REFUND_CONFIRMED",
+  "decision": "REFUND_CONFIRMED",
+  "actualLocalEvaluatorScore": 1,
+  "providerRefunds": 1,
+  "refundAttempts": 1,
+  "investigations": 1,
+  "refundStepEntries": 2,
+  "modelCalls": 4,
+  "events": [
+    {
+      "kind": "checkpoint",
+      "runId": "workflow_run_d6da9ccb-ca09-4df7-811e-2f1b98c6d619",
+      "phase": "after_superstep",
+      "superstep": 0,
+      "completed": [
+        "input"
+      ],
+      "next": [
+        "investigate"
+      ]
+    },
+    {
+      "kind": "investigate_started",
+      "caseId": "fresh-81f277a4-b0bf-4c2a-bf5d-454392a25d60"
+    },
+    {
+      "kind": "investigation_result",
+      "caseId": "fresh-81f277a4-b0bf-4c2a-bf5d-454392a25d60",
+      "decision": "REFUND_REVIEW",
+      "agentStatus": "completed",
+      "modelCalls": 4
+    },
+    {
+      "kind": "checkpoint",
+      "runId": "workflow_run_d6da9ccb-ca09-4df7-811e-2f1b98c6d619",
+      "phase": "after_superstep",
+      "superstep": 1,
+      "completed": [
+        "input",
+        "investigate"
+      ],
+      "next": [
+        "approval"
+      ]
+    },
+    {
+      "kind": "human_approval_recorded",
+      "intentId": "refund_311b274daefb5c3e43218a2d",
+      "reviewer": "CLI synthetic QA reviewer"
+    },
+    {
+      "kind": "checkpoint",
+      "runId": "workflow_run_d6da9ccb-ca09-4df7-811e-2f1b98c6d619",
+      "phase": "after_superstep",
+      "superstep": 2,
+      "completed": [
+        "input",
+        "investigate",
+        "approval"
+      ],
+      "next": [
+        "refund"
+      ]
+    },
+    {
+      "kind": "refund_step_entered",
+      "stateBefore": "approved",
+      "intentId": "refund_311b274daefb5c3e43218a2d"
+    },
+    {
+      "kind": "provider_commit_before_response",
+      "intentId": "refund_311b274daefb5c3e43218a2d",
+      "refundId": "sim_cafc3af5aa916a4a9048"
+    },
+    {
+      "kind": "refund_step_entered",
+      "stateBefore": "executing",
+      "intentId": "refund_311b274daefb5c3e43218a2d"
+    },
+    {
+      "kind": "refund_step_result",
+      "state": "completed",
+      "intentId": "refund_311b274daefb5c3e43218a2d",
+      "refundId": "sim_cafc3af5aa916a4a9048"
+    },
+    {
+      "kind": "checkpoint",
+      "runId": "workflow_run_58bc3910-b64d-4d3e-a033-3f63e2ab1bf4",
+      "phase": "after_superstep",
+      "superstep": 3,
+      "completed": [
+        "input",
+        "investigate",
+        "approval",
+        "refund"
+      ],
+      "next": [
+        "close"
+      ]
+    },
+    {
+      "kind": "final_verification",
+      "caseId": "fresh-81f277a4-b0bf-4c2a-bf5d-454392a25d60",
+      "decision": "REFUND_CONFIRMED",
+      "intentState": "completed",
+      "providerRefundRecords": 1,
+      "scope": "synthetic-only",
+      "reason": "Provider ledger confirms a simulated processed refund. Bank settlement is not asserted."
+    },
+    {
+      "kind": "checkpoint",
+      "runId": "workflow_run_58bc3910-b64d-4d3e-a033-3f63e2ab1bf4",
+      "phase": "after_superstep",
+      "superstep": 4,
+      "completed": [
+        "input",
+        "investigate",
+        "approval",
+        "refund",
+        "close"
+      ],
+      "next": [
+        "final"
+      ]
+    },
+    {
+      "kind": "checkpoint",
+      "runId": "workflow_run_58bc3910-b64d-4d3e-a033-3f63e2ab1bf4",
+      "phase": "after_superstep",
+      "superstep": 5,
+      "completed": [
+        "input",
+        "investigate",
+        "approval",
+        "refund",
+        "close",
+        "final"
+      ],
+      "next": []
+    },
+    {
+      "kind": "checkpoint",
+      "runId": "workflow_run_58bc3910-b64d-4d3e-a033-3f63e2ab1bf4",
+      "phase": "finished",
+      "superstep": 5,
+      "completed": [
+        "input",
+        "investigate",
+        "approval",
+        "refund",
+        "close",
+        "final"
+      ],
+      "next": []
+    }
+  ],
+  "passed": true
+}

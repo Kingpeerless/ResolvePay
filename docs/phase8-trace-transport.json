@@ -1,0 +1,67 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> resolvepay-core@0.7.0 trace:local-smoke
+> node src/trace-local-smoke.js
+
+{
+  "source": "Actual TraceAI SDK exporter + genuine local LLM + loopback receiver (not cloud)",
+  "decision": "ESCALATE",
+  "agentStatus": "completed",
+  "attemptedSpans": 8,
+  "acceptedSpans": 8,
+  "failedSpans": 0,
+  "traceIds": [
+    "290c84c8fb064abea393cb4cdc3d3519"
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/v1/traces",
+      "byteLength": 1994,
+      "hasCredentialHeader": false
+    },
+    {
+      "method": "POST",
+      "path": "/v1/traces",
+      "byteLength": 1838,
+      "hasCredentialHeader": false
+    },
+    {
+      "method": "POST",
+      "path": "/v1/traces",
+      "byteLength": 2002,
+      "hasCredentialHeader": false
+    },
+    {
+      "method": "POST",
+      "path": "/v1/traces",
+      "byteLength": 1846,
+      "hasCredentialHeader": false
+    },
+    {
+      "method": "POST",
+      "path": "/v1/traces",
+      "byteLength": 1988,
+      "hasCredentialHeader": false
+    },
+    {
+      "method": "POST",
+      "path": "/v1/traces",
+      "byteLength": 1982,
+      "hasCredentialHeader": false
+    },
+    {
+      "method": "POST",
+      "path": "/v1/traces",
+      "byteLength": 1965,
+      "hasCredentialHeader": false
+    },
+    {
+      "method": "POST",
+      "path": "/v1/traces",
+      "byteLength": 2222,
+      "hasCredentialHeader": false
+    }
+  ],
+  "passed": true
+}

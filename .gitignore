@@ -1,0 +1,10 @@
+.env
+node_modules/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+reports/
+
+.local-model/
+.env.integrations
+.env.local

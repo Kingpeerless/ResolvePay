@@ -1,0 +1,22 @@
+# ResolvePay submission draft
+
+**Problem statement:** 04 — Customer support and experience.  
+**Proposed prize track:** 01 — Best agent for a real job (Omega).  
+**Project tagline:** Payments deserve proof.  
+**Problem:** Payment disputes occur when a customer is debited, their order status is uncertain, and the merchant and payment provider disagree. A support bot that accepts a convincing receipt or assumes a timed-out refund failed can make expensive mistakes.
+
+**What it does:** ResolvePay is an evidence-first payment investigation agent. The model decides which case-scoped, read-only tools to call; a deterministic kernel reconciles authoritative merchant and payment records against the customer's claim. It independently checks amount, currency, customer ownership, reference, fulfilment and any existing refund. It exposes source evidence, a trace of the actual tool path, and a next step. Human approval is needed for simulated refunds; external payment writes are not implemented.
+
+**How ResolvePay avoids hallucinations:** The model cannot select another customer's payment reference, alter an amount, authorize a refund, or assert a financial outcome from free text. Constrained tool actions, case-bound records, exact currency/minor-unit comparisons, read-only verification and fail-closed handling ensure uncertain or inconsistent evidence is flagged. A returning case must review only the history that existed before the current run; the agent cannot treat its own new conclusion as prior evidence. Fixed reply templates do not invent amounts or claim bank settlement. A timeout after a simulated refund commit is reconciled before retrying; replay does not duplicate the effect.
+
+**Omega durability:** The real Omega workflow runs the same ResolvePay agent and safety kernel in an isolated synthetic exercise. A fresh case is generated using a judge-selected amount and currency. The worker is killed by SIGKILL immediately after the simulator commits the refund, then a fresh worker resumes from the persisted Omega checkpoint. The provider ledger confirms the existing refund: one investigation, one simulated refund attempt, one provider record, no duplicate effect. Two actual local Qwen runs passed, including a new NGN 864.25 synthetic case on December 29 with four model calls, two refund-step entries, one recorded provider refund and one refund attempt.
+
+**Actual measured results:** The same local Qwen2.5-1.5B model achieved 1/14 correct on the model-only baseline and 14/14 on the evidence-grounded version, on a predeclared synthetic evaluation set. Future AGI's local evaluator scored the expected decisions and TraceAI captured actual agent/tool spans. A separate live judge-demo suite passed all five checks, including the returning-case outage and exactly-once simulated refund reconciliation. These are controlled scenarios and not production reliability statistics.
+
+**One thing we corrected:** The v0.7 fresh-run trace revealed that the history tool could read a decision written by that same run. The agent’s current output was incorrectly treated as past context. v0.8 snapshots prior case history at the beginning of the run and enforces history review for returning cases. Before/after actual local-model probe: fresh history entries 1 → 0, repeated case reads 1 actual earlier decision; two newly added regression tests fail on the original code and pass on the fix.
+
+**Stack:** Node.js, SQLite, Omega Core 1.15.3, browser-native JavaScript/CSS, local Qwen2.5-1.5B-Instruct GGUF served by llama.cpp, Future AGI LocalEvaluator and TraceAI SDK, optional strictly read-only Paystack test-mode verification, explicitly simulated refund provider.
+
+**Real-world relevance:** For online merchants and payment support staff, the goal is fewer unsupported promises and duplicate refund attempts, with a clear evidence trail for escalations. The [CBN Financial Stability Report](https://www.cbn.gov.ng/Out/2026/FPRD/FSR%20DECEMBER%202025%20EDITION%20-%20FINAL%201.07.2026.pdf#page=86) provides context; the prototype does not claim to have deployed in a real merchant or measured production impact.
+
+**Repository and demo:** add verified public repo and uploaded demo URLs in the submission form. Cloud dashboard verification remains pending; recorded local SDK traces and evaluations are genuine. Registration confirmed December 27; select Problem 04 and Track 01 and submit by January 7, 2027, 7:29 PM WAT.

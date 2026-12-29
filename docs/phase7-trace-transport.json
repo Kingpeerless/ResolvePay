@@ -1,0 +1,62 @@
+{
+  "source": "Actual TraceAI SDK exporter + genuine local LLM + loopback receiver (not cloud)",
+  "decision": "ESCALATE",
+  "agentStatus": "completed",
+  "attemptedSpans": 8,
+  "acceptedSpans": 8,
+  "failedSpans": 0,
+  "traceIds": [
+    "77a81f7522bd41009230cd71fb446e43"
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/v1/traces",
+      "byteLength": 1994,
+      "hasCredentialHeader": false
+    },
+    {
+      "method": "POST",
+      "path": "/v1/traces",
+      "byteLength": 1838,
+      "hasCredentialHeader": false
+    },
+    {
+      "method": "POST",
+      "path": "/v1/traces",
+      "byteLength": 2002,
+      "hasCredentialHeader": false
+    },
+    {
+      "method": "POST",
+      "path": "/v1/traces",
+      "byteLength": 1846,
+      "hasCredentialHeader": false
+    },
+    {
+      "method": "POST",
+      "path": "/v1/traces",
+      "byteLength": 1988,
+      "hasCredentialHeader": false
+    },
+    {
+      "method": "POST",
+      "path": "/v1/traces",
+      "byteLength": 1840,
+      "hasCredentialHeader": false
+    },
+    {
+      "method": "POST",
+      "path": "/v1/traces",
+      "byteLength": 1965,
+      "hasCredentialHeader": false
+    },
+    {
+      "method": "POST",
+      "path": "/v1/traces",
+      "byteLength": 2029,
+      "hasCredentialHeader": false
+    }
+  ],
+  "passed": true
+}

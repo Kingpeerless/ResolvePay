@@ -1,0 +1,10 @@
+import {createWorkspaceServer} from './workspace-server.js';
+import {createCloudTrace} from './cloud-trace.js';
+import {parseTestConfig} from './paystack-binding.js';
+const port=Number(process.env.PORT||4177);
+const trace=process.env.FI_API_KEY&&process.env.FI_SECRET_KEY?createCloudTrace():null;
+const traces=trace?.provider??null;
+const testOrder=parseTestConfig();
+const server=createWorkspaceServer({tracer:traces?.getTracer('resolvepay-workspace'),testOrder});
+server.listen(port,'127.0.0.1',()=>console.log('ResolvePay synthetic case workspace: http://127.0.0.1:'+port));
+for(const signal of ['SIGINT','SIGTERM'])process.once(signal,()=>server.close(async()=>{if(traces){await traces.forceFlush();await traces.shutdown();console.log('Future AGI collector acknowledgements (synthetic cases only): '+trace.stats.accepted+'/'+trace.stats.attempted+'; failed: '+trace.stats.failed);}process.exit(0);}));

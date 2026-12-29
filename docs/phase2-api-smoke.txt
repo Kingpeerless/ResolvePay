@@ -1,0 +1,6 @@
+Actual local-model HTTP POST completed: ESCALATE; tools: review_history → inspect_order → reconcile_payment
+Extra payment reference rejected: HTTP 400
+Financial write endpoint not exposed: HTTP 405
+Foreign origin refused: HTTP 403
+Model outage: HTTP 503, UNKNOWN, no financial authorization
+Authenticated model endpoint: completed FULFILMENT_REVIEW

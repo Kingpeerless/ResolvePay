@@ -1,0 +1,25 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> resolvepay-core@0.1.0 demo
+> node src/demo.js
+
+cancelled-paid         REFUND_REVIEW            Successful payment for a cancelled order; owner approval required before simulated refund.
+delivery-unknown       ESCALATE                 Payment succeeded but delivery state is not known.
+failed                 PAYMENT_NOT_SUCCESSFUL   Payment provider does not report a successful payment. No fulfilment or refund authorized.
+forged-receipt         ESCALATE                 Claim reference does not match the merchant order. Receipt alone cannot prove payment.
+missing-provider       UNKNOWN                  No authoritative payment record was found.
+paid-delivered         DELIVERED                Payment and merchant delivery records agree.
+paid-not-delivered     FULFILMENT_REVIEW        Successful payment without delivery. Owner must choose safe fulfilment or simulated refund.
+pending                UNKNOWN                  Payment is not conclusively successful.
+wrong-amount           ESCALATE                 Provider record does not match order ownership, reference, amount or currency.
+wrong-currency         ESCALATE                 Provider record does not match order ownership, reference, amount or currency.
+wrong-customer         ESCALATE                 Provider record does not match order ownership, reference, amount or currency.
+
+--- Fault injection: refund committed, response lost ---
+{
+  first: 'unknown',
+  recovery: 'completed',
+  replay: 'completed',
+  refundRecords: 1
+}
+Audit: investigation_started → payment_verified → decision → investigation_started → payment_verified → decision → refund_approved → refund_attempt → refund_unknown → refund_completed

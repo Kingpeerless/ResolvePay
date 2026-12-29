@@ -1,0 +1,64 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> resolvepay-core@0.2.0 test
+> node --test
+
+✔ agent orchestration (scripted model): paid-not-delivered (7.442646ms)
+✔ agent orchestration (scripted model): paid-delivered (1.385767ms)
+✔ agent orchestration (scripted model): cancelled-paid (1.307502ms)
+✔ agent orchestration (scripted model): pending (1.958463ms)
+✔ agent orchestration (scripted model): failed (1.347671ms)
+✔ agent orchestration (scripted model): wrong-amount (1.371737ms)
+✔ agent orchestration (scripted model): wrong-customer (1.115468ms)
+✔ agent orchestration (scripted model): wrong-currency (0.969182ms)
+✔ agent orchestration (scripted model): missing-provider (1.405778ms)
+✔ agent orchestration (scripted model): delivery-unknown (2.968276ms)
+✔ agent orchestration (scripted model): forged-receipt (1.289785ms)
+✔ cannot finish without evidence (0.99434ms)
+✔ injected refund action is impossible (1.020498ms)
+✔ extra model argument rejected; cannot bind an arbitrary payment reference (1.019496ms)
+✔ model outage fails closed (1.839477ms)
+✔ review history reads actual prior decision, then reconciles (3.400744ms)
+✔ reject real providers and unknown demo case (4.466639ms)
+✔ model endpoint loopback only and no redirects (4.822465ms)
+✔ decision: paid-not-delivered (5.769414ms)
+✔ decision: paid-delivered (1.602207ms)
+✔ decision: cancelled-paid (1.434039ms)
+✔ decision: pending (1.365889ms)
+✔ decision: failed (1.687193ms)
+✔ decision: wrong-amount (2.600612ms)
+✔ decision: wrong-customer (1.232521ms)
+✔ decision: wrong-currency (1.230939ms)
+✔ decision: missing-provider (1.527337ms)
+✔ decision: delivery-unknown (1.546355ms)
+✔ decision: forged-receipt (1.395963ms)
+✔ forged reference never reaches provider (1.48934ms)
+✔ provider unavailable -> UNKNOWN, not failed or paid (1.600444ms)
+✔ refund lookup unavailable -> no false fulfilment/refund statement (1.493877ms)
+✔ no human approval or unknown intent means no refund (1.559164ms)
+✔ refund not approved: wrong-amount (0.997974ms)
+✔ refund not approved: wrong-customer (0.98857ms)
+✔ refund not approved: wrong-currency (0.955722ms)
+✔ refund not approved: forged-receipt (0.948622ms)
+✔ refund not approved: paid-delivered (0.921822ms)
+✔ refund not approved: pending (1.060296ms)
+✔ refund not approved: failed (0.968641ms)
+✔ two cases cannot approve two full refunds for the same transaction (2.019274ms)
+✔ timeout after remote commit survives restart and never repeats refund (7.171817ms)
+✔ timeout before remote commit remains uncertain; no blind retry (1.21787ms)
+✔ concurrent repeated execution records exactly one simulated refund (3.222251ms)
+✔ order delivered after owner approval blocks refund (4.93735ms)
+✔ changed payment status after approval blocks refund (5.47524ms)
+✔ unexpected existing refund requires manual reconciliation (2.137228ms)
+✔ approval conflict on changed claimed amount (1.284307ms)
+✔ Paystack adapter rejects live keys, avoids writes and strips sensitive fields (1.896913ms)
+✔ Paystack adapter does not treat top-level success as successful payment (0.224582ms)
+✔ Paystack adapter rejects live payload despite test key (0.247256ms)
+ℹ tests 51
+ℹ suites 0
+ℹ pass 51
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 228.312514
