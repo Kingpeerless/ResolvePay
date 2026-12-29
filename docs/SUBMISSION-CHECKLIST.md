@@ -17,8 +17,9 @@ Use the [project description](SUBMISSION-DRAFT.md) for the project summary, stac
 - [x] Future AGI local evaluation and TraceAI local spans.
 - [x] Current UI screenshots: [entrance](screenshots/final/01-hero.png), [conflict](screenshots/final/05-evidence.png), [benchmark](screenshots/final/06-eval.png), [recorded recovery](screenshots/final/11-lab-resume.png).
 - [x] Reproducible run commands and source available in this package.
-- [ ] Publish this source to a **public** GitHub repository. Confirm it runs from a fresh clone.
-- [ ] Attach or link the narrated judge demo MP4 via the actual submission form requirements.
+- [x] Published to the [public ResolvePay repository](https://github.com/Kingpeerless/ResolvePay). Fresh public clone installed dependencies and passed 82/82 tests on December 29, 2026.
+- [x] Prepared the 2:35 narrated 1080p judge demo showing the actual UI and a fresh Omega recovery run.
+- [ ] Host or attach the demo according to the live submission form requirements.
 - [ ] Confirm cloud dashboard access if granted. Do not claim authenticated dashboard evidence before it is verified.
 - [ ] Enter actual repository and demo URLs, disclose pre-15 December work truthfully, verify fields, and submit through the Spaces dashboard.
 
