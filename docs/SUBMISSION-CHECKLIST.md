@@ -19,9 +19,9 @@ Use the [project description](SUBMISSION-DRAFT.md) for the project summary, stac
 - [x] Reproducible run commands and source available in this package.
 - [x] Published to the [public ResolvePay repository](https://github.com/Kingpeerless/ResolvePay). Fresh public clone installed dependencies and passed 82/82 tests on December 29, 2026.
 - [x] Prepared the 2:35 narrated 1080p judge demo showing the actual UI and a fresh Omega recovery run.
-- [ ] Host or attach the demo according to the live submission form requirements.
+- [x] Hosted the 2:35 demo as an unlisted YouTube video and supplied the link directly to organizers.
 - [x] Authenticated Future AGI Observe confirmed December 30: 8/8 indexed spans, exact trace ID, expected ESCALATE decision. [Sanitized dashboard evidence](observe-cloud-trace-2026-12-30.json).
-- [ ] Enter actual repository and demo URLs, disclose pre-15 December work truthfully, verify fields, and submit through the Spaces dashboard.
+- [x] Project submitted December 30, 2026; the Spaces dashboard confirmed build-phase eligibility. Repository and demo links included, Problem 04 / Track 01 selected.
 
 ## Fresh task command
 ```bash
