@@ -1,0 +1,183 @@
+{
+  "source": "Future AGI Observe raw data export, reduced to synthetic trace attributes; organization and project identifiers omitted. Authenticated dashboard independently inspected on 2026-12-30.",
+  "project_name": "resolvepay-hackathon-simulation",
+  "trace_id": "81ce69f1-1f93-4f8f-b332-b69bd56f4943",
+  "trace_name": "resolvepay.agent",
+  "summary": {
+    "total_spans": 8,
+    "total_duration_ms": 16152,
+    "total_tokens": 0,
+    "total_prompt_tokens": 0,
+    "total_completion_tokens": 0,
+    "total_cost": 0,
+    "error_count": 0,
+    "span_type_counts": {
+      "agent": 1,
+      "llm": 4,
+      "tool": 3
+    }
+  },
+  "observation_spans": [
+    {
+      "observation_span": {
+        "id": "be7fdd88d8394349",
+        "parent_span_id": null,
+        "name": "resolvepay.agent",
+        "observation_type": "agent",
+        "start_time": "2026-12-30T14:09:29.329000Z",
+        "end_time": "2026-12-30T14:09:45.481142Z",
+        "latency_ms": 16152,
+        "status": "UNSET",
+        "span_attributes": {
+          "fi.span.kind": "AGENT",
+          "resolvepay.agent_status": "completed",
+          "resolvepay.case_id": "wrong-currency",
+          "resolvepay.decision": "ESCALATE",
+          "resolvepay.mode": "simulation",
+          "resolvepay.run_id": "7e4c29d8-dfe3-4564-a76f-ce9f4e12d9e0",
+          "resolvepay.prior_history_entries": 0,
+          "resolvepay.history_required": false,
+          "resolvepay.history_used": true
+        }
+      },
+      "children": [
+        {
+          "observation_span": {
+            "id": "0aec75ace079438b",
+            "parent_span_id": "be7fdd88d8394349",
+            "name": "resolvepay.model.choose",
+            "observation_type": "llm",
+            "start_time": "2026-12-30T14:09:29.331000Z",
+            "end_time": "2026-12-30T14:09:37.015664Z",
+            "latency_ms": 7684,
+            "status": "UNSET",
+            "span_attributes": {
+              "fi.span.kind": "LLM",
+              "resolvepay.allowed": "inspect_order,review_history",
+              "resolvepay.choice": "inspect_order",
+              "resolvepay.model": "Qwen2.5-1.5B-local",
+              "resolvepay.valid_choice": true
+            }
+          },
+          "children": []
+        },
+        {
+          "observation_span": {
+            "id": "2d5fe161e24a4bd4",
+            "parent_span_id": "be7fdd88d8394349",
+            "name": "resolvepay.tool.inspect_order",
+            "observation_type": "tool",
+            "start_time": "2026-12-30T14:09:37.073000Z",
+            "end_time": "2026-12-30T14:09:37.073502Z",
+            "latency_ms": 0,
+            "status": "UNSET",
+            "span_attributes": {
+              "fi.span.kind": "TOOL",
+              "resolvepay.tool": "inspect_order",
+              "resolvepay.tool_ok": true
+            }
+          },
+          "children": []
+        },
+        {
+          "observation_span": {
+            "id": "f358f235fccd4baf",
+            "parent_span_id": "be7fdd88d8394349",
+            "name": "resolvepay.model.choose",
+            "observation_type": "llm",
+            "start_time": "2026-12-30T14:09:37.081000Z",
+            "end_time": "2026-12-30T14:09:39.620484Z",
+            "latency_ms": 2539,
+            "status": "UNSET",
+            "span_attributes": {
+              "fi.span.kind": "LLM",
+              "resolvepay.allowed": "review_history,reconcile_payment",
+              "resolvepay.choice": "review_history",
+              "resolvepay.model": "Qwen2.5-1.5B-local",
+              "resolvepay.valid_choice": true
+            }
+          },
+          "children": []
+        },
+        {
+          "observation_span": {
+            "id": "7ce9713548ea4cf2",
+            "parent_span_id": "be7fdd88d8394349",
+            "name": "resolvepay.tool.review_history",
+            "observation_type": "tool",
+            "start_time": "2026-12-30T14:09:39.632000Z",
+            "end_time": "2026-12-30T14:09:39.632191Z",
+            "latency_ms": 0,
+            "status": "UNSET",
+            "span_attributes": {
+              "fi.span.kind": "TOOL",
+              "resolvepay.history_source": "prior-case-snapshot",
+              "resolvepay.tool": "review_history",
+              "resolvepay.history_entries": 0,
+              "resolvepay.tool_ok": true
+            }
+          },
+          "children": []
+        },
+        {
+          "observation_span": {
+            "id": "59376bab46c9488d",
+            "parent_span_id": "be7fdd88d8394349",
+            "name": "resolvepay.model.choose",
+            "observation_type": "llm",
+            "start_time": "2026-12-30T14:09:39.647000Z",
+            "end_time": "2026-12-30T14:09:41.359853Z",
+            "latency_ms": 1712,
+            "status": "UNSET",
+            "span_attributes": {
+              "fi.span.kind": "LLM",
+              "resolvepay.allowed": "reconcile_payment",
+              "resolvepay.choice": "reconcile_payment",
+              "resolvepay.model": "Qwen2.5-1.5B-local",
+              "resolvepay.valid_choice": true
+            }
+          },
+          "children": []
+        },
+        {
+          "observation_span": {
+            "id": "2938e6350b494f1e",
+            "parent_span_id": "be7fdd88d8394349",
+            "name": "resolvepay.tool.reconcile_payment",
+            "observation_type": "tool",
+            "start_time": "2026-12-30T14:09:41.376000Z",
+            "end_time": "2026-12-30T14:09:41.377139Z",
+            "latency_ms": 1,
+            "status": "UNSET",
+            "span_attributes": {
+              "fi.span.kind": "TOOL",
+              "resolvepay.tool": "reconcile_payment",
+              "resolvepay.tool_ok": true
+            }
+          },
+          "children": []
+        },
+        {
+          "observation_span": {
+            "id": "d8f6b5aaa54247e1",
+            "parent_span_id": "be7fdd88d8394349",
+            "name": "resolvepay.model.choose",
+            "observation_type": "llm",
+            "start_time": "2026-12-30T14:09:41.386000Z",
+            "end_time": "2026-12-30T14:09:45.467920Z",
+            "latency_ms": 4081,
+            "status": "UNSET",
+            "span_attributes": {
+              "fi.span.kind": "LLM",
+              "resolvepay.allowed": "finish",
+              "resolvepay.choice": "finish",
+              "resolvepay.model": "Qwen2.5-1.5B-local",
+              "resolvepay.valid_choice": true
+            }
+          },
+          "children": []
+        }
+      ]
+    }
+  ]
+}
